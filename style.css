@@ -1,0 +1,126 @@
+:root {
+  --bg: #f2f6f8;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #4d5d6b;
+  --line: #d3dde4;
+  --web: #0f6e8c;
+  --web-soft: #dff0f6;
+  --prog: #a85d00;
+  --prog-soft: #fbeacb;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1820; --surface: #16232d; --ink: #e8f0f5; --muted: #a3b4c1; --line: #2a3a47;
+    --web: #62c4e2; --web-soft: #12323f; --prog: #f0b35a; --prog-soft: #3a2a10; --on-accent: #0e1820;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1820; --surface: #16232d; --ink: #e8f0f5; --muted: #a3b4c1; --line: #2a3a47;
+  --web: #62c4e2; --web-soft: #12323f; --prog: #f0b35a; --prog-soft: #3a2a10; --on-accent: #0e1820;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.65 "IBM Plex Sans", system-ui, sans-serif;
+}
+h1, h2, h3 { font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif; line-height: 1.1; margin: 0; }
+a { color: var(--web); }
+:focus-visible { outline: 3px solid var(--web); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--bg); padding: .6rem 1rem; border-radius: 6px; z-index: 20; }
+.skip:focus { top: 1rem; }
+
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem 0; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+nav a { padding: .35rem .75rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="true"] { background: var(--web-soft); color: var(--web); }
+#theme {
+  font: inherit; font-weight: 500; cursor: pointer; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem;
+}
+#theme:hover { border-color: var(--web); }
+
+section { padding: 3.5rem 0 1rem; scroll-margin-top: 4.5rem; }
+h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+
+.hero { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; padding: 4rem 0 1rem; }
+.hero > div:first-child { flex: 1 1 20rem; }
+.hello { margin: 0; color: var(--muted); }
+h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); }
+.initial { color: var(--web); }
+.lead { max-width: 32rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-block; font: inherit; font-weight: 500; cursor: pointer; text-decoration: none;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1.1rem;
+}
+.btn:hover { border-color: var(--web); }
+.btn.primary { background: var(--web); border-color: var(--web); color: var(--on-accent); }
+.avatar {
+  width: 11rem; height: 11rem; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: var(--web-soft); color: var(--web); font: 800 3.5rem "Bricolage Grotesque", sans-serif;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 0; }
+.facts div, .skill, .project { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem; }
+dt, .label { display: block; color: var(--muted); font-size: .875rem; }
+dd { margin: 0; font-weight: 600; }
+.sub { margin: 2rem 0 .75rem; }
+.learning, .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+.learning li, .tags li { background: var(--web-soft); color: var(--web); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+.timeline { list-style: none; padding: 0 0 0 1.25rem; border-left: 2px solid var(--line); }
+.timeline li { margin-bottom: 1rem; }
+.timeline span { display: block; color: var(--muted); }
+
+.skills, .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.level { font-size: .875rem; font-weight: 600; }
+.bar { height: .5rem; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: var(--lv); }
+.web .bar i, .legend .w::before { background: var(--web); }
+.prog .bar i, .legend .p::before { background: var(--prog); }
+.legend { display: flex; gap: 1.25rem; color: var(--muted); font-size: .875rem; }
+.legend span::before { content: ""; display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .4rem; }
+
+.status { display: inline-block; background: var(--prog-soft); color: var(--prog); border-radius: 999px; padding: .1rem .75rem; font-size: .85rem; }
+.note { color: var(--muted); }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; }
+.contact-list { list-style: none; margin: 0; padding: 0; }
+.contact-list li { margin-bottom: 1rem; overflow-wrap: anywhere; }
+.copy { display: block; margin-top: .4rem; font-size: .875rem; }
+form { display: grid; gap: .75rem; align-content: start; }
+label { display: grid; gap: .25rem; }
+input, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .55rem .75rem; }
+textarea { min-height: 7rem; resize: vertical; }
+form .btn { justify-self: start; }
+.status-msg { margin: 0; color: var(--muted); }
+
+footer { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.in { animation: rise .6s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 30rem) {
+  .top { flex-direction: column; align-items: flex-start; }
+  .top ~ main section { scroll-margin-top: 8rem; }
+}

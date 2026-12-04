@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Chryzler V. Barrios | BIST Student Portfolio</title>
+<meta name="description" content="Portfolio of King Chryzler V. Barrios, a 2nd year BIST student learning web development, C++ and Java.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f6e8c'/%3E%3Ctext x='50' y='66' font-size='52' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  /* Apply saved theme before paint so the page doesn't flash. */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div>
+        <p class="hello">Hi, I'm</p>
+        <h1>King Chryzler <span class="initial">V.</span> Barrios</h1>
+        <p class="lead">A 2nd year BIST student who is learning to build software, one language at a time.</p>
+        <div class="actions">
+          <a class="btn primary" href="#skills">See what I know</a>
+          <a class="btn" href="#projects">My projects</a>
+          <!-- EDIT: put your resume PDF in the same folder and keep this filename, or change it. -->
+          <a class="btn" href="resume.pdf" download>Download resume</a>
+        </div>
+      </div>
+      <!-- EDIT: to use a real photo, replace the KB text with:
+           <img src="photo.jpg" alt="Photo of King Chryzler V. Barrios"> -->
+      <div class="avatar" role="img" aria-label="Avatar with the initials KB">KB</div>
+    </div>
+
+    <section id="about" class="about reveal">
+      <h2>About me</h2>
+      <dl class="facts">
+        <div><dt>Name</dt><dd>King Chryzler V. Barrios</dd></div>
+        <div><dt>Year and section</dt><dd>2nd Year, BIST 2B</dd></div>
+        <div><dt>Languages learned</dt><dd id="lang-count">5</dd></div>
+      </dl>
+      <p class="about-text">I am a second-year student in BIST 2B. So far I have learned web development basics and two general-purpose programming languages, and I am ready to start putting them into real projects.</p>
+
+      <h3 class="sub">Currently learning</h3>
+      <!-- EDIT: change these to whatever you are actually studying. -->
+      <ul class="learning">
+        <li>Git and GitHub</li>
+        <li>Databases and SQL</li>
+        <li>A JavaScript framework</li>
+        <li>Responsive design</li>
+      </ul>
+
+      <h3 class="sub">Education</h3>
+      <!-- EDIT: add your strand and school years if you want. -->
+      <ol class="timeline">
+        <li><strong>Bachelor in Information Systems Technology (BIST)</strong><span>Cavite State University. 2nd Year, Section 2B. Present</span></li>
+        <li><strong>Senior High School</strong><span>Cavite Institute</span></li>
+        <li><strong>High School</strong><span>Cavite Institute</span></li>
+        <li><strong>Elementary</strong><span>Cavite Institute</span></li>
+      </ol>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <!-- Change the level text and the --lv percentage as you improve. -->
+      <div class="skills">
+        <article class="skill web"><h3>HTML</h3><p>Structuring web pages.</p><div class="level">Comfortable</div><div class="bar"><i style="--lv:70%"></i></div></article>
+        <article class="skill web"><h3>CSS</h3><p>Styling and layout.</p><div class="level">Comfortable</div><div class="bar"><i style="--lv:65%"></i></div></article>
+        <article class="skill web"><h3>JavaScript</h3><p>Making pages interactive.</p><div class="level">Getting there</div><div class="bar"><i style="--lv:45%"></i></div></article>
+        <article class="skill prog"><h3>C++</h3><p>Programming fundamentals.</p><div class="level">Getting there</div><div class="bar"><i style="--lv:45%"></i></div></article>
+        <article class="skill prog"><h3>Java</h3><p>Object-oriented programming.</p><div class="level">Getting there</div><div class="bar"><i style="--lv:40%"></i></div></article>
+      </div>
+      <p class="legend"><span class="w">Web development</span><span class="p">Programming</span></p>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <!-- These are planned starter projects. When one is done, change its status and
+           add a link to it when you have one. -->
+      <div class="projects">
+        <article class="project">
+          <h3>This portfolio</h3>
+          <p>My personal site, with a dark mode, contact form and responsive layout.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+        <article class="project">
+          <h3>To-do list app</h3>
+          <p>Add, finish and delete tasks, saved in the browser.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <span class="status">Planned</span>
+        </article>
+        <article class="project">
+          <h3>Console grade calculator</h3>
+          <p>A simple program that takes scores and prints the average and remarks.</p>
+          <ul class="tags"><li>C++</li><li>Java</li></ul>
+          <span class="status">Planned</span>
+        </article>
+      </div>
+      <p class="note">More projects will be added here as I finish them.</p>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact me</h2>
+      <div class="contact-grid">
+        <ul class="contact-list">
+          <li>
+            <span class="label">Phone</span>
+            <a href="tel:+639481018220">0948 101 8220</a>
+          </li>
+          <li>
+            <span class="label">Email</span>
+            <a href="mailto:king.barrios@gmail.com" id="email">king.barrios@gmail.com</a>
+            <button class="btn copy" type="button" id="copy-email">Copy email</button>
+          </li>
+          <li>
+            <span class="label">Facebook</span>
+            <!-- EDIT: replace the link with your real profile URL. -->
+            <a href="https://www.facebook.com/your-profile" target="_blank" rel="noopener">King Chryzler V. Barrios</a>
+          </li>
+        </ul>
+
+        <form id="contact-form">
+          <label>Your name <input type="text" name="name" required autocomplete="name"></label>
+          <label>Your email <input type="email" name="email" required autocomplete="email"></label>
+          <label>Message <textarea name="message" required></textarea></label>
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="status-msg" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year">2026</span> King Chryzler V. Barrios
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
